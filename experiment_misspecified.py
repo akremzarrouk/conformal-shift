@@ -25,6 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
 from experiment import (ALPHA, DIM, N_TEST, N_TRAIN, estimated_ratio,
                         split_quantile, true_function, weighted_quantiles)
@@ -55,10 +56,23 @@ def boosted_ratio(x_cal, x_test, x_eval):
     return p / (1 - p) * (len(x_cal) / len(x_test))
 
 
+def crossfit_boosted_ratio(x_cal, x_test, seed):
+    """Boosted ratio where no point is scored by a model that trained on it."""
+    x = np.vstack([x_cal, x_test])
+    label = np.r_[np.zeros(len(x_cal)), np.ones(len(x_test))]
+    clf = HistGradientBoostingClassifier(max_iter=100, max_depth=3, random_state=0)
+    folds = StratifiedKFold(5, shuffle=True, random_state=seed)
+    p = cross_val_predict(clf, x, label, cv=folds, method="predict_proba")[:, 1]
+    p = np.clip(p, 1e-6, 1 - 1e-6)
+    w = p / (1 - p) * (len(x_cal) / len(x_test))
+    return w[: len(x_cal)], w[len(x_cal):]
+
+
 def main():
     out, reps = [], []
     for scale in SCALES:
-        cov = {m: [] for m in ["split", "weighted_oracle", "weighted_logistic", "weighted_boosted"]}
+        cov = {m: [] for m in ["split", "weighted_oracle", "weighted_logistic", "weighted_boosted",
+                                "weighted_boosted_crossfit"]}
         inf = {m: [] for m in cov}
         for rep in range(REPS):
             rng = np.random.default_rng(7000 + rep)
@@ -75,6 +89,7 @@ def main():
                 ("weighted_oracle", oracle_ratio(x_cal, scale), oracle_ratio(x_te, scale)),
                 ("weighted_logistic", estimated_ratio(x_cal, x_te, x_cal), estimated_ratio(x_cal, x_te, x_te)),
                 ("weighted_boosted", boosted_ratio(x_cal, x_te, x_cal), boosted_ratio(x_cal, x_te, x_te)),
+                ("weighted_boosted_crossfit", *crossfit_boosted_ratio(x_cal, x_te, rep)),
             ]:
                 q = weighted_quantiles(scores, wc, wt, ALPHA)
                 cov[name].append(np.mean(err <= q))
@@ -100,9 +115,11 @@ def main():
 
     labels = {"split": "Split conformal", "weighted_oracle": "Weighted (true ratio)",
               "weighted_logistic": "Weighted (linear logistic ratio)",
-              "weighted_boosted": "Weighted (boosted classifier ratio)"}
+              "weighted_boosted": "Weighted (boosted classifier ratio)",
+              "weighted_boosted_crossfit": "Weighted (boosted, cross-fitted)"}
     colors = {"split": "#c0392b", "weighted_oracle": "#2471a3",
-              "weighted_logistic": "#d68910", "weighted_boosted": "#229954"}
+              "weighted_logistic": "#d68910", "weighted_boosted": "#229954",
+              "weighted_boosted_crossfit": "#7d3c98"}
     fig, ax = plt.subplots(figsize=(7, 4.5))
     for m in labels:
         pts = [r for r in out if r[1] == m]
