@@ -13,7 +13,7 @@ Each repetition: random split into train (50%), calibration (25%) and pool
 (25%); a ridge model is fitted on train; 300 test patients are resampled from
 the pool with the shifted probabilities.
 
-Run:  python experiment_real.py   (about 20 seconds)
+Run:  python experiment_real.py   (under a minute)
 """
 
 import csv
@@ -86,6 +86,11 @@ def main():
                                 coverage_se=round(cov.std(ddof=1) / np.sqrt(len(cov)), 3),
                                 median_width=round(float(np.median(wid[np.isfinite(wid)])), 1),
                                 frac_inf=round(float(np.mean([x["frac_inf"] for x in r])), 3)))
+
+    with open("results_real.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
 
     with open("summary_real.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0]))

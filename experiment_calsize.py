@@ -27,6 +27,7 @@ REPS = 20
 
 
 def main():
+    reps = []
     rng = np.random.default_rng(7)
     out = []
     for shift in SHIFTS:
@@ -41,6 +42,9 @@ def main():
                 q = weighted_quantiles(s, oracle_ratio(x_ca, shift),
                                        oracle_ratio(x_te, shift), ALPHA)
                 err = np.abs(y_te - model.predict(x_te))
+                reps.append(dict(shift=shift, n_cal=n_cal, rep=len(covs),
+                                 coverage=float(np.mean(err <= q)),
+                                 frac_inf=float(np.mean(~np.isfinite(q)))))
                 covs.append(np.mean(err <= q))
                 infs.append(np.mean(~np.isfinite(q)))
             row = dict(shift=shift, n_cal=n_cal,
@@ -48,6 +52,11 @@ def main():
                        frac_inf=round(float(np.mean(infs)), 3))
             print(row)
             out.append(row)
+
+    with open("results_calsize.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(reps[0]))
+        w.writeheader()
+        w.writerows(reps)
 
     with open("summary_calsize.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))

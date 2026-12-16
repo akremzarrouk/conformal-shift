@@ -39,7 +39,7 @@ Full numbers: `summary.csv` (cell means) and `results.csv` (every repetition).
 ## Findings
 
 1. **Split conformal fails quietly under shift.** At a 2 standard deviation shift, intervals cover only 67% of outcomes instead of 90%, and their width does not change, so nothing warns the user. A larger calibration set does not help.
-2. **Weighted conformal restores coverage.** With either ratio, coverage stays at or above 90% at every shift level.
+2. **Weighted conformal restores coverage.** With either ratio, mean coverage is between 89.5% and 93.3% at every shift level (`summary.csv`), so never far below the 90% target.
 3. **An estimated ratio works almost as well as the true one** in this setting. A simple logistic regression on unlabeled test inputs was enough.
 4. **The price is width and, under large shift, uninformative intervals.** At the largest shift, median finite intervals are 40% to 65% wider than at no shift. Because a few calibration points carry almost all the weight, 30% of test points get an infinite interval with 200 calibration points, falling to 9% with 1,000. In practice an infinite interval is an honest message: "the model has not seen data like this." Larger calibration sets reduce how often that happens.
 
@@ -61,7 +61,7 @@ Full numbers: `summary.csv` (cell means) and `results.csv` (every repetition).
 
 ## Follow-up: real data (diabetes dataset)
 
-`experiment_real.py` uses the diabetes dataset bundled with scikit-learn (442 patients, 10 measurements; target = disease progression after one year). Test patients are drawn from a held-out pool with probability proportional to exp(beta * BMI), so heavier patients are over-represented, as when a model built at one clinic is used at another. Because the sampling is controlled, the true ratio is known. Ridge regression, about 110 calibration patients, 200 random splits per setting, 7 seconds to run.
+`experiment_real.py` uses the diabetes dataset bundled with scikit-learn (442 patients, 10 measurements; target = disease progression after one year). Test patients are drawn from a held-out pool with probability proportional to exp(beta * BMI), so heavier patients are over-represented, as when a model built at one clinic is used at another. Because the sampling is controlled, the true ratio is known. Ridge regression, about 110 calibration patients, 200 random splits per setting, under a minute to run.
 
 ![Coverage on real data](coverage_real.png)
 

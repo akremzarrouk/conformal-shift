@@ -56,7 +56,7 @@ def boosted_ratio(x_cal, x_test, x_eval):
 
 
 def main():
-    out = []
+    out, reps = [], []
     for scale in SCALES:
         cov = {m: [] for m in ["split", "weighted_oracle", "weighted_logistic", "weighted_boosted"]}
         inf = {m: [] for m in cov}
@@ -79,10 +79,18 @@ def main():
                 q = weighted_quantiles(scores, wc, wt, ALPHA)
                 cov[name].append(np.mean(err <= q))
                 inf[name].append(np.mean(np.isinf(q)))
+            for m in cov:
+                reps.append(dict(test_sd_x0=scale, rep=rep, method=m,
+                                 coverage=float(cov[m][-1]), share_infinite=float(inf[m][-1])))
         for m in cov:
             c = np.array(cov[m])
             out.append((scale, m, c.mean(), c.std() / np.sqrt(len(c)), np.mean(inf[m])))
         print(f"scale {scale} done")
+
+    with open("results_misspecified.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(reps[0]))
+        w.writeheader()
+        w.writerows(reps)
 
     with open("summary_misspecified.csv", "w", newline="") as f:
         wr = csv.writer(f)
