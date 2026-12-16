@@ -1,0 +1,5 @@
+numpy==2.5.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pytest==9.2.0
+reportlab  # only for the PDF scripts

@@ -1,0 +1,16 @@
+beta,method,coverage,coverage_se,median_width,frac_inf
+0.0,split,0.903,0.003,186.7,0.0
+0.0,weighted_oracle,0.903,0.003,186.7,0.0
+0.0,weighted_logistic,0.909,0.003,190.2,0.0
+0.5,split,0.885,0.004,186.9,0.0
+0.5,weighted_oracle,0.908,0.004,194.2,0.0
+0.5,weighted_logistic,0.911,0.004,193.9,0.003
+1.0,split,0.868,0.006,186.7,0.0
+1.0,weighted_oracle,0.917,0.004,198.2,0.067
+1.0,weighted_logistic,0.918,0.004,198.9,0.092
+1.5,split,0.858,0.009,186.2,0.0
+1.5,weighted_oracle,0.927,0.004,193.6,0.291
+1.5,weighted_logistic,0.93,0.004,193.4,0.333
+2.0,split,0.825,0.014,187.0,0.0
+2.0,weighted_oracle,0.933,0.006,184.4,0.482
+2.0,weighted_logistic,0.937,0.006,185.4,0.554

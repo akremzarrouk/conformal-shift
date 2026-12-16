@@ -1,0 +1,17 @@
+test_sd_x0,method,mean_coverage,se_coverage,share_infinite
+1.0,split,0.8984,0.0028,0.000
+1.0,weighted_oracle,0.8984,0.0028,0.000
+1.0,weighted_logistic,0.8988,0.0028,0.000
+1.0,weighted_boosted,0.9022,0.0028,0.000
+1.5,split,0.8262,0.0035,0.000
+1.5,weighted_oracle,0.9071,0.0049,0.004
+1.5,weighted_logistic,0.8268,0.0034,0.000
+1.5,weighted_boosted,0.8845,0.0028,0.030
+2.0,split,0.7509,0.0039,0.000
+2.0,weighted_oracle,0.9186,0.0085,0.057
+2.0,weighted_logistic,0.7513,0.0038,0.000
+2.0,weighted_boosted,0.9048,0.0024,0.162
+2.5,split,0.6851,0.0035,0.000
+2.5,weighted_oracle,0.9314,0.0089,0.148
+2.5,weighted_logistic,0.6858,0.0035,0.000
+2.5,weighted_boosted,0.9230,0.0024,0.286
