@@ -1,0 +1,1 @@
+{'weight_big': 116.67, 'weight_small': 0.9206, 'mass_big_under_P': 0.000686, 'effective_size': 98.2, 'markov_ceiling': 0.0916, 'frac_inf_mean': 0.069, 'frac_inf_se': 0.0013, 'families_rows_checked': 44, 'families_rows_above_ceiling': 0, 'families_max_share_of_ceiling': 0.229, 'ess_needed_for_ceiling_1_5pct': 600}

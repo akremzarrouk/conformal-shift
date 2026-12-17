@@ -1,0 +1,29 @@
+== 3a: diabetes rows (summary_real.csv; src/experiment_real.py = load_diabetes) ==
+0.0 split cov 0.903 inf 0.0 approx finite-part cov 0.903
+0.0 weighted_logistic cov 0.909 inf 0.0 approx finite-part cov 0.909
+0.5 split cov 0.885 inf 0.0 approx finite-part cov 0.885
+0.5 weighted_logistic cov 0.911 inf 0.003 approx finite-part cov 0.911
+1.0 split cov 0.868 inf 0.0 approx finite-part cov 0.868
+1.0 weighted_logistic cov 0.918 inf 0.092 approx finite-part cov 0.91
+1.5 split cov 0.858 inf 0.0 approx finite-part cov 0.858
+1.5 weighted_logistic cov 0.93 inf 0.333 approx finite-part cov 0.895
+2.0 split cov 0.825 inf 0.0 approx finite-part cov 0.825
+2.0 weighted_logistic cov 0.937 inf 0.554 approx finite-part cov 0.859
+
+== 3b: California tilt: split coverage range ==
+min split coverage over tilt/n: 0.8896
+
+== 4: misspecified, n_cal fixed in code = 1000, 30 reps, test sd 2.0 ==
+weighted_oracle reps 30 inf mean 0.0568 se 0.0015 cov 0.9186
+weighted_boosted reps 30 inf mean 0.1617 se 0.0038 cov 0.9048
+weighted_boosted_crossfit reps 30 inf mean 0.0301 se 0.0023 cov 0.9121
+
+== 6: clipping table rows ==
+mean shift 2, n=200 none cov 0.9515 inf 0.3 hard cov 1.0
+mean shift 2, n=200 0.99 cov 0.8835 inf 0.0402 hard cov 0.7725
+mean shift 2, n=1000 none cov 0.921 inf 0.0869 hard cov 1.0
+mean shift 2, n=1000 0.99 cov 0.8436 inf 0.0 hard cov 0.4448
+variance s=2, n=1000 none cov 0.9201 inf 0.0583 hard cov 1.0
+variance s=2, n=1000 0.99 cov 0.8392 inf 0.0 hard cov 0.2819
+California, misspecified ratio, n=1000 none cov 0.8025 inf 0.0629 hard cov 1.0
+California, misspecified ratio, n=1000 0.99 cov 0.8925 inf 0.0 hard cov 0.9342

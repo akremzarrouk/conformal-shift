@@ -6,8 +6,8 @@
 3. **Why can an interval be infinite?** The test point's own weight sits at +infinity. If it exceeds 10% of the total weight, the calibration scores cannot reach 90%.
 
 ## Goal 2: the rule of thumb
-1. **Why did the effective-size rule fail?** It depends on an average of the weights; infinite intervals depend on how often a weight passes a threshold, about n/9. Different tails can share an average.
-2. **Is your tail formula a discovery?** No. It follows directly from the definition of the weighted quantile. What I did was test it and use it to show where my rule broke.
+1. **Why is the effective-size rule the wrong quantity?** It depends on an average of the weights; infinite intervals depend on how often a weight passes a threshold, about n/9. Different tails can share an average. It still bounds the share by 9 / ESS (Markov), and survived every family I tried at ESS 100 or more, but a two-weight case with ESS 98 has 6.9% infinite.
+2. **Is your tail formula a discovery?** No. It follows directly from the definition of the weighted quantile, and Ying et al. (2024) state the same event. What I did was measure how well it predicts across shift families.
 3. **Why can variance shift have zero effective size and still work?** E_Q[w] is infinite once the spread reaches sqrt(2), but only a few percent of points have weights above n/9.
 
 ## Goal 3: clipping
@@ -29,3 +29,8 @@
 1. **What did you do, and what did the AI do?** Answer truthfully. Be ready to open any script and explain it, or to rerun one experiment with a changed setting.
 2. **What surprised you?** Pick one result you have reproduced yourself.
 3. **What would you do next?** A dataset with real dates, and detecting a change in y given x.
+
+## Review round (v0.3)
+1. **What did an external review change?** My regional California test blamed a changed price relation, but the model used latitude and longitude and was extrapolating. Refitting it without location removed most of the failure (66% to 87%).
+2. **Why were 93.1% and 95.2% both reported for one setting?** Both were noise around 94.4% (400 repetitions, se 0.25). I now print standard errors in the tables.
+3. **Is the effective-size rule dead?** No. It is a loose ceiling, 9 / ESS on the infinite share. It is not a guarantee, and a constructed two-weight case breaks it.

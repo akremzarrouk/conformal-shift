@@ -1,0 +1,24 @@
+== 1a: all settings with theoretical ESS >= 75 ==
+mean1d 5000 100 infinite 0.0143
+meand 5000 100 infinite 0.0138
+mean1d 1000 100 infinite 0.0098
+meand 1000 100 infinite 0.0098
+variance 200 100 infinite 0.0052
+mean1d 5000 200 infinite 0.0046
+max infinite share with ESS>=75: 0.0143 over 20 settings
+ESS values in the grid: [0, 25, 50, 100, 200]
+
+== 1a (extension): closed-form mean-shift share at fixed ESS, any n ==
+ESS 75 {1000: np.float64(1.69), 5000: np.float64(1.97), 20000: np.float64(1.88), 100000.0: np.float64(1.65), 1000000.0: np.float64(1.29), 100000000.0: np.float64(0.73)}
+ESS 100 {1000: np.float64(0.95), 5000: np.float64(1.37), 20000: np.float64(1.4), 100000.0: np.float64(1.29), 1000000.0: np.float64(1.04), 100000000.0: np.float64(0.61)}
+
+== 1c: two-weight counterexample ==
+W 116.67 p 0.000686 w0 0.9206 E_P[w] 1.0
+ESS = n/E_Q[w] = 98.23   Markov ceiling 9/ESS = 0.0916
+simulated infinite share (exact condition): 0.0681  P(K<=1)= 0.851
+repo weighted_quantiles, 300 reps: infinite share 0.0667 se 0.0017
+
+== 1d: Markov ceiling 9/ESS against every families row with ESS>0 ==
+violations: []
+tightest ratio observed/ceiling: (0.22944444444444448, 'mean1d', '200', '25')
+ESS needed for the ceiling to reach 1.5%: 600.0

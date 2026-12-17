@@ -174,8 +174,12 @@ def plot(summary):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.3))
     for fam in FAMILIES:
         pts = [s for s in summary if s["family"] == fam and s["n_cal"] == 1000 and s["ess_theory"]]
+        style = {"mean1d": dict(marker="o", ms=9, ls="-", lw=2.5),
+                 "meand": dict(marker="o", ms=5, ls="--", lw=1.5, mfc="white"),
+                 "variance": dict(marker="s", ms=6, ls="-", lw=1.5),
+                 "truncate": dict(marker="^", ms=6, ls="-", lw=1.5)}[fam]
         axes[0].plot([s["ess_theory"] for s in pts], [100 * s["frac_inf"] for s in pts],
-                     marker="o", color=colours[fam], label=labels[fam])
+                     color=colours[fam], label=labels[fam], **style)
         pts = [s for s in summary if s["family"] == fam]
         axes[1].scatter([100 * s["pred_inf"] for s in pts], [100 * s["frac_inf"] for s in pts],
                         color=colours[fam], label=labels[fam], s=22)
@@ -184,7 +188,9 @@ def plot(summary):
     axes[0].set_ylabel("Infinite intervals (%)")
     axes[0].set_title("Same effective size, different outcomes")
     axes[0].legend(fontsize=8)
-    axes[1].plot([0, 100], [0, 100], color="black", lw=1, ls="--")
+    axes[1].plot([0, 25], [0, 25], color="black", lw=1, ls="--")
+    axes[1].set_xlim(-0.5, 25)
+    axes[1].set_ylim(-0.5, 25)
     axes[1].set_xlabel("Predicted from the weight tail (%)")
     axes[1].set_ylabel("Observed (%)")
     axes[1].set_title("The tail formula, all settings")
@@ -193,4 +199,14 @@ def plot(summary):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--plot-only" in sys.argv:      # redraw the figure from summary_families.csv
+        saved = list(csv.DictReader(open(SUMMARY / "summary_families.csv")))
+        for r in saved:
+            for k in ("n_cal", "ess_theory"):
+                r[k] = int(r[k])
+            for k in ("frac_inf", "pred_inf"):
+                r[k] = float(r[k])
+        plot(saved)
+    else:
+        main()

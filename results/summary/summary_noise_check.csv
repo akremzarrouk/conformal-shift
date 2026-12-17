@@ -1,0 +1,5 @@
+path_ratio,reps,coverage,coverage_se,frac_inf
+A_true,400,0.9439,0.0026,0.3052
+A_logistic,400,0.9437,0.0026,0.3084
+B_true,400,0.9439,0.0023,0.3064
+B_logistic,400,0.9439,0.0024,0.3099

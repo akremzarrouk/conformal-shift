@@ -6,9 +6,9 @@ There is a known fix, weighted conformal prediction (Tibshirani et al., 2019). I
 
 What I found:
 - It restores coverage, but sometimes answers "I cannot bound this" for some points.
-- My own rule of thumb for predicting how often was wrong. I tested it on more kinds of shift and it failed. What matters is how extreme the largest weights get.
+- My own rule of thumb for predicting how often was the wrong quantity. Tested on more kinds of shift, it was far too pessimistic. What matters is how extreme the largest weights get.
 - A small error in the estimated weights made results worse than doing nothing.
-- If the relationship between inputs and outcome changes, reweighting does not help.
+- A geographic test that looked like a changed relationship was mostly a model extrapolating. Reviewer feedback caught that.
 
 The most useful moment was seeing my first conclusion break. The figure shows it: four shifts that my rule called identical, behaving very differently.
 

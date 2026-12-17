@@ -38,13 +38,14 @@ Numbers are means over repetitions. Target coverage is 90%. Coverage counts an i
 | --- | --- | --- |
 | Split conformal fails quietly under shift | 67% coverage at a 2 sd mean shift | [summary.csv](results/summary/summary.csv) |
 | Weighting with a good ratio restores coverage, at a price | 92% coverage, 9% infinite intervals (n = 1,000) | [summary.csv](results/summary/summary.csv) |
-| **My earlier rule of thumb was wrong.** Effective sample size does not set the price | Same effective size 25 at n = 1,000: 7.1%, 0.1% and 0% infinite across three shift families | [summary_families.csv](results/summary/summary_families.csv) |
-| The tail of the weights does (this follows from the definition) | Closed form within 0.74 points of observed in 50 settings | [summary_families.csv](results/summary/summary_families.csv) |
+| **My earlier rule of thumb measured the wrong quantity.** Effective sample size does not set the price; it is a loose ceiling (9 / ESS) | Same effective size 25 at n = 1,000: 7.1%, 0.1% and 0% infinite across three shift families. The old threshold held in every family I tried, but a constructed case has effective size 98 and 6.9% infinite | [summary_families.csv](results/summary/summary_families.csv), [summary_ess_counterexample.csv](results/summary/summary_ess_counterexample.csv) |
+| The tail of the weights does (this follows from the definition and is in Ying et al., 2024) | Closed form within 0.74 points of observed in 50 settings | [summary_families.csv](results/summary/summary_families.csv) |
 | A small tail error in the estimated ratio can be worse than no weighting | 80% against 89% coverage on California | [summary_california.csv](results/summary/summary_california.csv) |
 | A boosted ratio must be cross-fitted | 100% infinite against 4% (20 inputs, n = 200) | [summary_highdim.csv](results/summary/summary_highdim.csv) |
 | Clipping weights helps a wrong tail and hurts a right one | 80% to 89%, against 92% to 84% | [summary_clipping.csv](results/summary/summary_clipping.csv) |
 | Quantile-regression scores (CQR) help the noisiest inputs | Noisiest group, no shift: 84% against 61% | [summary_cqr.csv](results/summary/summary_cqr.csv) |
-| Weighting cannot fix a changed input-outcome relation | South to north: 66% split, 71% weighted without location | [summary_california.csv](results/summary/summary_california.csv) |
+| A regional split looked like a changed relation but was mostly a model extrapolating in location | South to north: 66% split with a location-aware model, 87% without | [summary_region_model.csv](results/summary/summary_region_model.csv) |
+| On diabetes, weighting repairs real undercoverage, increasingly by refusing | Tilt 1.0: 86.8% to 91.8% with 9% infinite; tilt 2.0: 82.5% to 93.7% with 55% infinite | [summary_real.csv](results/summary/summary_real.csv) |
 
 > [!IMPORTANT]
 > Limits: Gaussian synthetic inputs, shift families chosen by me, mostly resampled real-data shifts, no dataset with real dates, marginal coverage only. Section 10 of the report lists them all.
@@ -60,7 +61,7 @@ Numbers are means over repetitions. Target coverage is 90%. Coverage counts an i
 | [results/summary/](results/summary/) | Cell means and standard errors, one CSV each |
 | [figures/](figures/) | Figures used in the report |
 | [drafts/](drafts/) | Interview questions, a LinkedIn post and a personal statement draft |
-| [archive/v0.1/](archive/v0.1/) | Version 0.1 summary, kept for history; it states the rule that version 0.2 rejects |
+| [archive/v0.1/](archive/v0.1/) | Version 0.1 summary, kept for history; it states the effective-size rule that later versions revise |
 
 ## Reproduce everything
 
@@ -78,12 +79,15 @@ Each script writes its raw CSV, summary CSV and figure to the folders above. See
 | `src/experiment_clipping.py` | Weight clipping | 5 min |
 | `src/experiment_cqr.py` | CQR against absolute residuals | 5 min |
 | `src/experiment_diagnostics.py` | Accuracy of the pre-flight estimates | 5 min |
+| `src/experiment_region_model.py` | California regional split, model with and without location | 3 min |
+| `src/experiment_ess_counterexample.py` | Two-weight case with effective size 98 | 1 min |
+| `src/experiment_noise_check.py` | Is a 93% against 95% gap noise? | 8 min |
 
-Times are rough, on a laptop CPU. To rebuild the report PDF: `python report/make_report_pdf.py`.
+Times are rough, on a laptop CPU. To redraw the families figure without rerunning: `python src/experiment_families.py --plot-only`. To rebuild the report PDF: `python report/make_report_pdf.py`.
 
 ## Status, licence and authorship
 
-Version 0.2, complete. MIT licence ([LICENSE](LICENSE)). Written largely with an AI coding assistant (Claude). I checked the results against the CSV files and am responsible for the claims.
+Version 0.3, complete. MIT licence ([LICENSE](LICENSE)). Written largely with an AI coding assistant (Claude). I checked the results against the CSV files and am responsible for the claims.
 
 ## References
 

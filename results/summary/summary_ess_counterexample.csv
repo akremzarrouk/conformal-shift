@@ -1,0 +1,2 @@
+weight_big,weight_small,mass_big_under_P,effective_size,markov_ceiling,frac_inf_mean,frac_inf_se,families_rows_checked,families_rows_above_ceiling,families_max_share_of_ceiling,ess_needed_for_ceiling_1_5pct
+116.67,0.9206,0.000686,98.2,0.0916,0.069,0.0013,44,0,0.229,600

@@ -1,0 +1,8 @@
+south_to_north | model_with_location | split | 0.6603 | 0.0059 | 0.0 | 0.5264
+south_to_north | model_with_location | weighted_without_location | 0.7121 | 0.008 | 0.0015 | 0.5264
+south_to_north | model_without_location | split | 0.8731 | 0.0022 | 0.0 | 0.4274
+south_to_north | model_without_location | weighted_without_location | 0.8984 | 0.004 | 0.0015 | 0.4274
+north_to_south | model_with_location | split | 0.2945 | 0.0031 | 0.0 | 1.0
+north_to_south | model_with_location | weighted_without_location | 0.3223 | 0.0099 | 0.0006 | 1.0
+north_to_south | model_without_location | split | 0.8873 | 0.0017 | 0.0 | 0.3728
+north_to_south | model_without_location | weighted_without_location | 0.8681 | 0.011 | 0.0006 | 0.3728

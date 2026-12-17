@@ -1,0 +1,8 @@
+scheme_ratio | reps | coverage | se | frac_inf
+A_true | 400 | 0.9439 | 0.0026 | 0.3052
+A_logit | 400 | 0.9437 | 0.0026 | 0.3084
+B_true | 400 | 0.9439 | 0.0023 | 0.3064
+B_logit | 400 | 0.9439 | 0.0024 | 0.3099
+published: Sec3 logistic 0.9308 (se .0074, 50 reps); oracle 0.9330 (se .0076); Sec6 true 0.9515 (se .0042, 100 reps)
+z of Sec6 true vs Sec3 oracle: 2.13
+z of Sec6 true vs Sec3 logistic: 2.43

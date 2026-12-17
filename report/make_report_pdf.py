@@ -41,7 +41,7 @@ def table(lines, style):
 def main():
     s = getSampleStyleSheet()
     body = s["BodyText"]
-    body.fontSize, body.leading, body.spaceAfter = 10, 13.5, 6
+    body.fontSize, body.leading, body.spaceAfter = 9.5, 12.2, 4
     cell = body.clone("cell", fontSize=8.5, leading=11, spaceAfter=0)
     code = s["Code"].clone("formula", fontSize=8.5, leftIndent=12, spaceAfter=8)
     heads = {"# ": s["Title"], "## ": s["Heading2"]}
@@ -83,7 +83,7 @@ def main():
         canvas.drawCentredString(A4[0] / 2, 1.2 * cm, str(doc.page))
 
     SimpleDocTemplate("report.pdf", pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
-                      topMargin=1.8 * cm, bottomMargin=2 * cm,
+                      topMargin=1.6 * cm, bottomMargin=1.7 * cm,
                       title="Weighted conformal prediction: when it works and what it costs",
                       author="Akrem Zarrouk").build(story, onFirstPage=number, onLaterPages=number)
 
