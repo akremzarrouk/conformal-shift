@@ -14,7 +14,7 @@ Methods compared:
     weighted_boosted       ratio from a gradient boosted classifier (flexible)
 
 Run:  python experiment_misspecified.py
-Out:  summary_misspecified.csv, coverage_misspecified.png
+Out:  results/raw, results/summary, figures: summary_misspecified.csv, coverage_misspecified.png
 """
 
 import csv
@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import (ALPHA, DIM, N_TEST, N_TRAIN, estimated_ratio,
                         split_quantile, true_function, weighted_quantiles)
 
@@ -102,12 +103,12 @@ def main():
             out.append((scale, m, c.mean(), c.std() / np.sqrt(len(c)), np.mean(inf[m])))
         print(f"scale {scale} done")
 
-    with open("results_misspecified.csv", "w", newline="") as f:
+    with open(RAW / "results_misspecified.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(reps[0]))
         w.writeheader()
         w.writerows(reps)
 
-    with open("summary_misspecified.csv", "w", newline="") as f:
+    with open(SUMMARY / "summary_misspecified.csv", "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["test_sd_x0", "method", "mean_coverage", "se_coverage", "share_infinite"])
         for r in out:
@@ -131,7 +132,7 @@ def main():
     ax.set_title("Variance shift: when the ratio model is misspecified")
     ax.legend(fontsize=8, loc="lower left")
     fig.tight_layout()
-    fig.savefig("coverage_misspecified.png", dpi=150)
+    fig.savefig(FIGURES / "coverage_misspecified.png", dpi=150)
 
     print("scale method                 coverage  infinite%")
     for r in out:

@@ -13,7 +13,7 @@ Settings:
     California income tilt beta = 1.5, misspecified logistic ratio, n = 1000
 
 Run:  python experiment_clipping.py     (a few minutes)
-Out:  results_clipping.csv, summary_clipping.csv, clipping.png
+Out:  results/raw, results/summary, figures: results_clipping.csv, summary_clipping.csv, clipping.png
 """
 
 import numpy as np
@@ -24,6 +24,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_california_housing
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import ALPHA, DIM, N_TRAIN, weighted_quantiles
 from experiment_california import ratio_fit
 from experiment_families import draw_test, outcome, ratio, write_csv
@@ -92,7 +93,7 @@ def main():
     rows = []
     synthetic(rows)
     california(rows)
-    write_csv("results_clipping.csv", rows)
+    write_csv(RAW / "results_clipping.csv", rows)
 
     settings = [s[0] for s in SYNTHETIC] + [REAL]
     summary = []
@@ -109,7 +110,7 @@ def main():
                 coverage_hard=round(float(np.mean(hard)), 4) if hard else "",
                 frac_hard=round(float(np.mean([v["frac_hard"] for v in r])), 4),
                 median_width=round(float(np.median(widths)), 3) if widths else ""))
-    write_csv("summary_clipping.csv", summary)
+    write_csv(SUMMARY / "summary_clipping.csv", summary)
     for s in summary:
         print(*s.values(), sep=" | ")
 
@@ -127,7 +128,7 @@ def main():
         ax.set_xlabel("Weights capped at this calibration quantile")
     axes[0].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig("clipping.png", dpi=150)
+    fig.savefig(FIGURES / "clipping.png", dpi=150)
 
 
 if __name__ == "__main__":

@@ -17,10 +17,16 @@ Factorial design:
 Metrics: empirical coverage on the test set and mean interval width.
 
 Run:  python experiment.py
-Out:  results.csv, summary.csv, coverage_width.png
+Out:  results/raw, results/summary, figures: results.csv, summary.csv, coverage_width.png
 """
 
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW, SUMMARY, FIGURES = (ROOT / "results" / "raw", ROOT / "results" / "summary", ROOT / "figures")
+for _folder in (RAW, SUMMARY, FIGURES):
+    _folder.mkdir(parents=True, exist_ok=True)
 
 import numpy as np
 import matplotlib
@@ -147,7 +153,7 @@ def run():
 def summarise(rows):
     import csv
 
-    with open("results.csv", "w", newline="") as f:
+    with open(RAW / "results.csv", "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["shift", "n_cal", "rep", "method", "coverage", "width", "share_infinite"])
         wr.writerows(rows)
@@ -166,7 +172,7 @@ def summarise(rows):
                 summary.append((shift, n_cal, m, cov.mean(), cov.std() / np.sqrt(len(cov)),
                                 np.median(wid[finite]) if finite.any() else np.inf,
                                 inf_share.mean()))
-    with open("summary.csv", "w", newline="") as f:
+    with open(SUMMARY / "summary.csv", "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["shift", "n_cal", "method", "mean_coverage", "se_coverage",
                      "median_width", "share_infinite_width"])
@@ -201,7 +207,7 @@ def plot(summary):
     axes[0, 0].legend(loc="lower left", fontsize=8)
     fig.suptitle("Conformal prediction under covariate shift (target coverage 90%)")
     fig.tight_layout()
-    fig.savefig("coverage_width.png", dpi=150)
+    fig.savefig(FIGURES / "coverage_width.png", dpi=150)
 
 
 if __name__ == "__main__":

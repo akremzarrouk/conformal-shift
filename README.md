@@ -1,71 +1,92 @@
-# When does weighted conformal prediction work, and what does it cost?
+# Conformal prediction under covariate shift
 
-A reproducible study of conformal prediction intervals under covariate shift.
-Author: Akrem Zarrouk. Version 0.2 (December 2026).
+**When does weighted conformal prediction work, and what does it cost?** A reproducible simulation study on synthetic data, the diabetes data and California housing.
 
-Full write-up: [report.pdf](report.pdf) (source: [report.md](report.md)).
+![Four shifts with the same effective sample size give very different shares of infinite intervals; a closed-form tail formula matches the observed share](figures/families.png)
 
-![Same effective size, different outcomes](families.png)
+> [!NOTE]
+> This is a measurement study of an existing method (Tibshirani, Barber, Candes and Ramdas, 2019), not a new method. Status: version 0.2, complete, not maintained as a library. Read the [5-page report](report/report.pdf) for the full argument.
+
+## What this is, and why it matters
+
+A 90% prediction interval stops covering 90% of outcomes when test inputs drift away from the data it was calibrated on. In this study coverage fell to 67% at a two standard deviation shift, and the interval width did not change, so nothing warned the user. Weighted conformal prediction repairs this by reweighting calibration points, and it pays by returning infinite intervals for some test points.
+
+## Quick start
+
+Requires Python 3.12.
+
+```bash
+pip install -r requirements.txt
+pytest
+python src/experiment_real.py   # diabetes data, under a minute
+```
+
+Pre-flight check on your own inputs (no labels needed):
+
+```python
+from diagnostics import shift_report  # with src/ on your Python path
+print(shift_report(x_cal, x_test))
+```
+
+It reports whether a shift is detectable, the predicted share of infinite intervals, and the calibration size needed to cut that to 1%. It cannot see a change in the outcome relation, and it can badly underestimate infinite intervals when the weight tail outgrows what a tree can extrapolate.
 
 ## Findings
 
-Numbers are means over repetitions; coverage counts an infinite interval as covering. Target: 90%.
+Numbers are means over repetitions. Target coverage is 90%. Coverage counts an infinite interval as covering.
 
-| Finding | Evidence | File |
+| Finding | Evidence | Data |
 | --- | --- | --- |
-| Split conformal fails under shift | 67% coverage at a 2 sd mean shift | `summary.csv` |
-| Weighting with a good ratio restores it, at a price | 92% coverage, 9% infinite intervals (n=1000) | `summary.csv` |
-| Effective sample size does not set that price (my earlier rule was wrong) | Same effective size 25 at n=1000: 7.1%, 0.1%, 0% infinite | `summary_families.csv` |
-| The weight tail does (follows from the definition) | Closed form within 0.74 points in 50 settings | `summary_families.csv` |
-| A small tail error in the ratio can be worse than no weighting | 80% against 89% on California | `summary_california.csv` |
-| A boosted ratio must be cross-fitted | 100% infinite against 4% (20 inputs, n=200) | `summary_highdim.csv` |
-| Clipping helps a wrong tail and hurts a right one | 80% to 89%, against 92% to 84% | `summary_clipping.csv` |
-| CQR narrows the gap between easy and hard inputs | Noisiest group, no shift: 84% against 61% | `summary_cqr.csv` |
-| Weighting cannot fix a changed input-outcome relation | South to north: 66% split, 71% weighted without location | `summary_california.csv` |
+| Split conformal fails quietly under shift | 67% coverage at a 2 sd mean shift | [summary.csv](results/summary/summary.csv) |
+| Weighting with a good ratio restores coverage, at a price | 92% coverage, 9% infinite intervals (n = 1,000) | [summary.csv](results/summary/summary.csv) |
+| **My earlier rule of thumb was wrong.** Effective sample size does not set the price | Same effective size 25 at n = 1,000: 7.1%, 0.1% and 0% infinite across three shift families | [summary_families.csv](results/summary/summary_families.csv) |
+| The tail of the weights does (this follows from the definition) | Closed form within 0.74 points of observed in 50 settings | [summary_families.csv](results/summary/summary_families.csv) |
+| A small tail error in the estimated ratio can be worse than no weighting | 80% against 89% coverage on California | [summary_california.csv](results/summary/summary_california.csv) |
+| A boosted ratio must be cross-fitted | 100% infinite against 4% (20 inputs, n = 200) | [summary_highdim.csv](results/summary/summary_highdim.csv) |
+| Clipping weights helps a wrong tail and hurts a right one | 80% to 89%, against 92% to 84% | [summary_clipping.csv](results/summary/summary_clipping.csv) |
+| Quantile-regression scores (CQR) help the noisiest inputs | Noisiest group, no shift: 84% against 61% | [summary_cqr.csv](results/summary/summary_cqr.csv) |
+| Weighting cannot fix a changed input-outcome relation | South to north: 66% split, 71% weighted without location | [summary_california.csv](results/summary/summary_california.csv) |
 
-I did not develop a new method. I measured when an existing one works and what it costs.
+> [!IMPORTANT]
+> Limits: Gaussian synthetic inputs, shift families chosen by me, mostly resampled real-data shifts, no dataset with real dates, marginal coverage only. Section 10 of the report lists them all.
 
-## Limits
+## Repository layout
 
-Gaussian synthetic inputs; shift families chosen by me; real-data shifts are mostly resampled from a finite pool; no dataset with real dates; marginal coverage except for the CQR group comparison. See section 10 of the report.
+| Path | Contents |
+| --- | --- |
+| [report/](report/) | The report (`report.md`, `report.pdf`) and the script that builds the PDF |
+| [src/](src/) | One script per experiment, plus `diagnostics.py` |
+| [tests/](tests/) | Tests for the diagnostics |
+| [results/raw/](results/raw/) | Every repetition of every experiment, one CSV each |
+| [results/summary/](results/summary/) | Cell means and standard errors, one CSV each |
+| [figures/](figures/) | Figures used in the report |
+| [drafts/](drafts/) | Interview questions, a LinkedIn post and a personal statement draft |
+| [archive/v0.1/](archive/v0.1/) | Version 0.1 summary, kept for history; it states the rule that version 0.2 rejects |
 
-## Use the pre-flight check
+## Reproduce everything
 
-```python
-from diagnostics import shift_report
-print(shift_report(x_cal, x_test))  # inputs only, no labels
-```
+Each script writes its raw CSV, summary CSV and figure to the folders above. Seeds are fixed. Run from the repository root.
 
-It cannot detect a change in the outcome relation, and it can badly underestimate infinite intervals when the weight tail grows faster than a tree can extrapolate.
+| Script | Question | Time |
+| --- | --- | --- |
+| `src/experiment.py` | Split against weighted conformal, mean shift | 1 min |
+| `src/experiment_misspecified.py` | A ratio model that misses a variance shift | 1 min |
+| `src/experiment_real.py` | Diabetes data | under 1 min |
+| `src/experiment_calsize.py` | Calibration size against infinite intervals | 2 min |
+| `src/experiment_families.py` | Four shift families at equal effective size | 3 min |
+| `src/experiment_highdim.py` | Many inputs, estimated ratios | 10 min |
+| `src/experiment_california.py` | California housing, controlled and regional shift (downloads data once) | 10 min |
+| `src/experiment_clipping.py` | Weight clipping | 5 min |
+| `src/experiment_cqr.py` | CQR against absolute residuals | 5 min |
+| `src/experiment_diagnostics.py` | Accuracy of the pre-flight estimates | 5 min |
 
-## Run it
+Times are rough, on a laptop CPU. To rebuild the report PDF: `python report/make_report_pdf.py`.
 
-Python 3.12.
+## Status, licence and authorship
 
-```
-pip install -r requirements.txt
-pytest
-python experiment.py                # main study
-python experiment_misspecified.py   # variance shift
-python experiment_real.py           # diabetes data
-python experiment_calsize.py        # calibration size
-python experiment_families.py       # shift families
-python experiment_highdim.py        # many inputs
-python experiment_california.py     # downloads the data once
-python experiment_clipping.py
-python experiment_cqr.py
-python experiment_diagnostics.py
-python make_report_pdf.py
-```
-
-Each experiment writes every repetition to `results_*.csv` (`results.csv` for the main study) and cell means to `summary_*.csv`. Seeds are fixed. The longest scripts take about ten minutes on a laptop CPU.
-
-`research_summary.pdf` and `make_summary_pdf.py` belong to version 0.1 and state the rule that version 0.2 rejects.
-
-The code was written largely with an AI coding assistant (Claude).
+Version 0.2, complete. MIT licence ([LICENSE](LICENSE)). Written largely with an AI coding assistant (Claude). I checked the results against the CSV files and am responsible for the claims.
 
 ## References
 
-- Tibshirani, Barber, Candes, Ramdas (2019). Conformal prediction under covariate shift. NeurIPS 32.
-- Romano, Patterson, Candes (2019). Conformalized quantile regression. NeurIPS 32.
-- Lei, Candes (2021). Conformal inference of counterfactuals and individual treatment effects. JRSS B 83(5).
+- Tibshirani, Barber, Candes and Ramdas (2019). Conformal prediction under covariate shift. NeurIPS 32.
+- Romano, Patterson and Candes (2019). Conformalized quantile regression. NeurIPS 32.
+- Lei and Candes (2021). Conformal inference of counterfactuals and individual treatment effects. JRSS B 83(5).

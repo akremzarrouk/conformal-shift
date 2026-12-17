@@ -11,7 +11,7 @@ Two settings:
     California income tilt, true ratio, n = 1000
 
 Run:  python experiment_cqr.py     (a few minutes)
-Out:  results_cqr.csv, summary_cqr.csv, cqr.png
+Out:  results/raw, results/summary, figures: results_cqr.csv, summary_cqr.csv, cqr.png
 """
 
 import numpy as np
@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_california_housing
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import ALPHA, DIM, N_TRAIN, split_quantile, weighted_quantiles
 from experiment_families import draw_test, outcome, ratio, write_csv
 
@@ -101,7 +102,7 @@ def main():
     rows = []
     synthetic(rows)
     california(rows)
-    write_csv("results_cqr.csv", rows)
+    write_csv(RAW / "results_cqr.csv", rows)
 
     summary = []
     keys = dict.fromkeys((r["part"], r["level"], r["score"], r["weighting"]) for r in rows)
@@ -114,7 +115,7 @@ def main():
             values = [v[key] for v in r if v[key] != ""]
             out[key] = round(float(np.mean(values)), 4) if values else ""
         summary.append(out)
-    write_csv("summary_cqr.csv", summary)
+    write_csv(SUMMARY / "summary_cqr.csv", summary)
     for s in summary:
         print(*s.values())
 
@@ -136,7 +137,7 @@ def main():
     axes[0].set_ylabel("Coverage by group (weighted conformal)")
     axes[0].legend()
     fig.tight_layout()
-    fig.savefig("cqr.png", dpi=150)
+    fig.savefig(FIGURES / "cqr.png", dpi=150)
 
 
 if __name__ == "__main__":

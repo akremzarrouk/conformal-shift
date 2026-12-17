@@ -2,9 +2,10 @@
 Render report.md to report.pdf with reportlab. Handles only what the report
 uses: headings, paragraphs, bullets, pipe tables, indented formulas and images.
 
-Run:  python make_report_pdf.py
+Run:  python report/make_report_pdf.py
 """
 
+import os
 import re
 
 from reportlab.lib import colors
@@ -45,6 +46,8 @@ def main():
     code = s["Code"].clone("formula", fontSize=8.5, leftIndent=12, spaceAfter=8)
     heads = {"# ": s["Title"], "## ": s["Heading2"]}
 
+    here = os.path.dirname(os.path.abspath(__file__))
+    os.chdir(here)
     lines = open("report.md", encoding="utf-8").read().split("\n")
     story, i = [], 0
     while i < len(lines):

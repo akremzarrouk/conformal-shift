@@ -9,13 +9,14 @@ against the theoretical effective size and the share obtained with the true
 ratio.
 
 Run:  python experiment_diagnostics.py     (a few minutes)
-Out:  results_diagnostics.csv, summary_diagnostics.csv
+Out:  results/raw, results/summary, figures: results_diagnostics.csv, summary_diagnostics.csv
 """
 
 import numpy as np
 
 from diagnostics import (effective_sample_size, effective_sample_size_from_test,
                          infinite_share, shift_report)
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import DIM
 from experiment_families import draw_test, ratio, write_csv
 
@@ -51,7 +52,7 @@ def main():
                     inf_true=infinite_share(w_ca, w_te),
                     inf_fitted=report["predicted_infinite_share"]))
             print(f"{family} {a} n={n} done")
-    write_csv("results_diagnostics.csv", rows)
+    write_csv(RAW / "results_diagnostics.csv", rows)
 
     summary = []
     for family, a in CASES:
@@ -64,7 +65,7 @@ def main():
             for key in ["inf_true", "inf_fitted"]:
                 out[key] = round(float(np.mean([v[key] for v in r])), 4)
             summary.append(out)
-    write_csv("summary_diagnostics.csv", summary)
+    write_csv(SUMMARY / "summary_diagnostics.csv", summary)
     for s in summary:
         print(*s.values())
 

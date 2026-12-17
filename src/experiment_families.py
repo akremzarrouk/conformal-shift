@@ -22,7 +22,7 @@ P_test(w(X) > n * alpha / (1 - alpha)) which is also logged.
 True ratios are used, so any difference is due to the family, not estimation.
 
 Run:  python experiment_families.py     (a few minutes)
-Out:  results_families.csv, summary_families.csv, families.png
+Out:  results/raw, results/summary, figures: results_families.csv, summary_families.csv, families.png
 """
 
 import csv
@@ -35,6 +35,7 @@ import matplotlib.pyplot as plt
 from scipy.stats import norm
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import ALPHA, DIM, N_TRAIN, split_quantile, true_function, weighted_quantiles
 
 REPS = 100
@@ -140,7 +141,7 @@ def main():
             ))
         if (rep + 1) % 20 == 0:
             print(f"rep {rep + 1}/{REPS}")
-    write_csv("results_families.csv", rows)
+    write_csv(RAW / "results_families.csv", rows)
 
     summary = []
     for fam, n, ess, a in todo:
@@ -160,7 +161,7 @@ def main():
             pred_inf=round(mean("pred_inf"), 4),
             kish_cal_median=round(float(np.median([x["kish_cal"] for x in r])), 1),
         ))
-    write_csv("summary_families.csv", summary)
+    write_csv(SUMMARY / "summary_families.csv", summary)
     plot(summary)
     for s in summary:
         print(s)
@@ -188,7 +189,7 @@ def plot(summary):
     axes[1].set_ylabel("Observed (%)")
     axes[1].set_title("The tail formula, all settings")
     fig.tight_layout()
-    fig.savefig("families.png", dpi=150)
+    fig.savefig(FIGURES / "families.png", dpi=150)
 
 
 if __name__ == "__main__":

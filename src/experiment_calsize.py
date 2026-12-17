@@ -18,6 +18,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import (ALPHA, N_TEST, N_TRAIN, oracle_ratio, sample,
                         weighted_quantiles)
 
@@ -53,12 +54,12 @@ def main():
             print(row)
             out.append(row)
 
-    with open("results_calsize.csv", "w", newline="") as f:
+    with open(RAW / "results_calsize.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(reps[0]))
         w.writeheader()
         w.writerows(reps)
 
-    with open("summary_calsize.csv", "w", newline="") as f:
+    with open(SUMMARY / "summary_calsize.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
         w.writerows(out)
@@ -74,7 +75,7 @@ def main():
     ax.set_title("Weighted conformal: how much calibration data a shift needs")
     ax.legend()
     fig.tight_layout()
-    fig.savefig("calsize.png", dpi=150)
+    fig.savefig(FIGURES / "calsize.png", dpi=150)
 
 
 if __name__ == "__main__":

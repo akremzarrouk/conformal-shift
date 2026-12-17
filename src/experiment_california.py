@@ -21,7 +21,7 @@ Data is downloaded once by scikit-learn. This is not a time split: the dataset
 has no dates.
 
 Run:  python experiment_california.py     (several minutes)
-Out:  results_california.csv, summary_california.csv
+Out:  results/raw, results/summary, figures: results_california.csv, summary_california.csv
 """
 
 import numpy as np
@@ -31,6 +31,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import ALPHA, split_quantile, weighted_quantiles
 from experiment_families import write_csv
 
@@ -129,12 +130,12 @@ def main():
     data = fetch_california_housing()
     x, y = data.data, data.target
     z = (x[:, INCOME] - x[:, INCOME].mean()) / x[:, INCOME].std()
-    write_csv("summary_california_income.csv",
+    write_csv(SUMMARY / "summary_california_income.csv",
               [dict(share_above_3sd=round(float(np.mean(z > 3)), 4), max_sd=round(float(z.max()), 2))])
     rows = []
     controlled(x, y, rows)
     regional(x, y, rows)
-    write_csv("results_california.csv", rows)
+    write_csv(RAW / "results_california.csv", rows)
 
     summary = []
     keys = dict.fromkeys((r["part"], r["setting"], r["n_cal"], r["method"]) for r in rows)
@@ -153,7 +154,7 @@ def main():
             pred_inf_from_pilot=round(float(np.mean(preds)), 4) if preds else "",
             median_width=round(float(np.median(widths)), 3) if widths else "",
             top_weight_share=round(float(np.mean(tops)), 3) if tops else ""))
-    write_csv("summary_california.csv", summary)
+    write_csv(SUMMARY / "summary_california.csv", summary)
     for s in summary:
         print(*s.values())
 

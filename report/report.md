@@ -39,7 +39,7 @@ Version 0.1 of this study proposed that infinite intervals fall below about 1.5%
 
 Share of infinite intervals. The rule predicts the same behaviour down each column. It does not happen. It also fails in the other direction: a variance shift with spread 2.0 has infinite E_Q[w], so a theoretical effective size of zero, yet only 5.9% of intervals are infinite at n = 1,000 and coverage is 91.4%.
 
-![Same effective size, different outcomes; tail formula against observation](families.png)
+![Same effective size, different outcomes; tail formula against observation](../figures/families.png)
 
 The tail formula of section 1, evaluated in closed form, matches the observed share in all 50 settings, with a mean absolute gap of 0.08 percentage points and a largest gap of 0.74 points. This is expected, since it follows from the definition. Its practical use is in planning: given unlabeled test inputs and a fitted ratio, the calibration size needed to keep infinite intervals at 1% is about 9 times the 99th percentile of the test weights (weights normalised to calibration mean 1). It is only as good as the fitted tail: on California at tilt 1.5, a 200-point pilot predicted 6.4% infinite intervals at n = 1,000 (6.1% observed) but 1.1% at n = 5,000 (0.07% observed).
 
@@ -66,7 +66,7 @@ Capping the weights at a quantile of the calibration weights removes infinite in
 
 "Hard points" are those whose interval is infinite without clipping. Where the ratio is correct, clipping turns "I do not know" into confident intervals that miss most of the hard cases, and the overall average hides how badly. Where the ratio tail is wrong, clipping repairs it. From inputs alone it is not obvious which case one is in.
 
-![Coverage and infinite intervals against the clipping level](clipping.png)
+![Coverage and infinite intervals against the clipping level](../figures/clipping.png)
 
 ## 7. Intervals that adapt to the input
 
@@ -74,7 +74,7 @@ Conformalized quantile regression (CQR; Romano, Patterson and Candes, 2019) cali
 
 At synthetic shift 2.0 with weighting, both scores cover 92% to 93%. CQR's finite intervals are narrower on average (4.45 against 4.89) and it covers the noisiest inputs, |x0| > 2, better (91.9% against 89.3%). Without shift, both under-cover that group, but CQR much less (83.8% against 61.4%), although overall coverage is 90% for both.
 
-![Coverage by group for the two scores](cqr.png)
+![Coverage by group for the two scores](../figures/cqr.png)
 
 On California the picture is mixed. With no shift, CQR improves coverage of high-income blocks (89.4% against 84.4%) with wider intervals. Under an income tilt of 1.0, weighted CQR covers 92.1% of the high-income group but 88.4% of the low group. A marginal guarantee can be met while groups differ.
 
@@ -107,7 +107,7 @@ Test a dataset with real dates; detect a change in y given x using a small label
 
 ## Reproducibility
 
-Python 3.12 with the versions in `requirements.txt`. Each `experiment_*.py` file writes one `results_*.csv` (every repetition) and one `summary_*.csv`. The code was written largely with an AI coding assistant (Claude); I am responsible for the claims.
+Python 3.12 with the versions in `requirements.txt`. Each `src/experiment_*.py` file writes one CSV of every repetition to `results/raw/` and one of cell means to `results/summary/`, and figures to `figures/`. The code was written largely with an AI coding assistant (Claude); I am responsible for the claims.
 
 ## References
 

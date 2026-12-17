@@ -8,12 +8,13 @@ d = 5, 20 and 50 with a logistic ratio and two boosted-tree ratios: scored on
 their own training points (as in experiment_misspecified.py) and cross-fitted.
 
 Run:  python experiment_highdim.py     (a few minutes)
-Out:  results_highdim.csv, summary_highdim.csv
+Out:  results/raw, results/summary, figures: results_highdim.csv, summary_highdim.csv
 """
 
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import ALPHA, N_TRAIN, estimated_ratio, split_quantile, weighted_quantiles
 from experiment_families import outcome, write_csv
 from experiment_misspecified import boosted_ratio, crossfit_boosted_ratio
@@ -56,7 +57,7 @@ def main():
                                      coverage=float(np.mean(err <= q)),
                                      frac_inf=float(np.mean(~np.isfinite(q)))))
             print(f"d={d} n={n} done")
-    write_csv("results_highdim.csv", rows)
+    write_csv(RAW / "results_highdim.csv", rows)
 
     summary = []
     for d in DIMS:
@@ -69,7 +70,7 @@ def main():
                     dim=d, n_cal=n, method=method, coverage=round(float(cov.mean()), 4),
                     coverage_se=round(float(cov.std(ddof=1) / np.sqrt(len(cov))), 4),
                     frac_inf=round(float(np.mean([x["frac_inf"] for x in r])), 4)))
-    write_csv("summary_highdim.csv", summary)
+    write_csv(SUMMARY / "summary_highdim.csv", summary)
     for s in summary:
         print(*s.values())
 

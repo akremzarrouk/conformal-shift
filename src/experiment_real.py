@@ -26,6 +26,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import load_diabetes
 from sklearn.linear_model import LogisticRegression, RidgeCV
 
+from experiment import FIGURES, RAW, SUMMARY
 from experiment import split_quantile, weighted_quantiles, finite_median
 
 ALPHA = 0.1
@@ -87,12 +88,12 @@ def main():
                                 median_width=round(float(np.median(wid[np.isfinite(wid)])), 1),
                                 frac_inf=round(float(np.mean([x["frac_inf"] for x in r])), 3)))
 
-    with open("results_real.csv", "w", newline="") as f:
+    with open(RAW / "results_real.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
 
-    with open("summary_real.csv", "w", newline="") as f:
+    with open(SUMMARY / "summary_real.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0]))
         w.writeheader()
         w.writerows(summary)
@@ -114,7 +115,7 @@ def main():
     ax.set_title("Diabetes data: coverage under a BMI shift")
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig("coverage_real.png", dpi=150)
+    fig.savefig(FIGURES / "coverage_real.png", dpi=150)
 
 
 if __name__ == "__main__":
