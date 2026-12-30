@@ -60,7 +60,6 @@ Numbers are means over repetitions. Target coverage is 90%. Coverage counts an i
 | [results/raw/](results/raw/) | Every repetition of every experiment, one CSV each |
 | [results/summary/](results/summary/) | Cell means and standard errors, one CSV each |
 | [figures/](figures/) | Figures used in the report |
-| [drafts/](drafts/) | Interview questions, a LinkedIn post and a personal statement draft |
 | [archive/v0.1/](archive/v0.1/) | Version 0.1 summary, kept for history; it states the effective-size rule that later versions revise |
 
 ## Reproduce everything
