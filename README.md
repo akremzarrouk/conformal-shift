@@ -5,7 +5,7 @@
 ![Four shifts with the same effective sample size give very different shares of infinite intervals; a closed-form tail formula matches the observed share](figures/families.png)
 
 > [!NOTE]
-> This is a measurement study of an existing method (Tibshirani, Barber, Candes and Ramdas, 2019), not a new method. Status: version 0.2, complete, not maintained as a library. Read the [5-page report](report/report.pdf) for the full argument.
+> This is a measurement study of an existing method (Tibshirani, Barber, Candes and Ramdas, 2019), not a new method. Status: version 0.3, complete, not maintained as a library. Read the [5-page report](report/report.pdf) for the full argument.
 
 ## What this is, and why it matters
 
